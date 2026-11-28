@@ -78,18 +78,39 @@ iframe{width:100%;height:225px;border-radius:8px;border:none}
   font-size:14px;
 }
 .play-btn:hover{background:#ffc107}
+
+/* === ปุ่มสตรีมมิ่ง === */
+.stream-buttons{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin:20px;
+}
 .spotify-link{
   display:block;
   text-align:center;
   background:#1DB954;
   color:#fff;
   text-decoration:none;
-  padding:12px 20px;
+  padding:14px 20px;
   border-radius:8px;
-  margin:20px;
-  font-weight:bold
+  font-weight:bold;
+  font-size:16px;
 }
 .spotify-link:hover{background:#1ed760}
+.youtube-music-link{
+  display:block;
+  text-align:center;
+  background:#FF0000;
+  color:#fff;
+  text-decoration:none;
+  padding:14px 20px;
+  border-radius:8px;
+  font-weight:bold;
+  font-size:16px;
+}
+.youtube-music-link:hover{background:#ff1a1a}
+
 footer{text-align:center;color:#555;font-size:12px;padding:30px 20px}
 </style>
 </head>
@@ -175,10 +196,15 @@ footer{text-align:center;color:#555;font-size:12px;padding:30px 20px}
   <source src="" type="audio/mpeg">
 
 
-<!-- ลิงก์ Spotify -->
+<!-- ===== ปุ่มสตรีมมิ่ง ===== -->
+<div class="stream-buttons">
 <a class="spotify-link" href="https://open.spotify.com/album/3AIs1n0KFrv2vfiyRm9Lnt?si=LBHSBwsETES5dsp0CjvRyg" target="_blank">
   🎧 ฟังเต็มอัลบั้มบน Spotify
 </a>
+<a class="youtube-music-link" href="https://music.youtube.com/channel/UCxxx" target="_blank">
+  ▶️ ฟังบน YouTube Music
+</a>
+</div>
 
 <footer>
   © 2025 SUN TOPPER — บทเพลงจริง จากชีวิตจริง
