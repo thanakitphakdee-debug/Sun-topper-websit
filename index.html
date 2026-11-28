@@ -6,209 +6,211 @@
 <title>SUN TOPPER | บทเพลงจริง จากชีวิตจริง</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
-body{background:#000;color:#fff;line-height:1.6;padding:20px;max-width:520px;margin:0 auto}
 
-/* === ส่วนหัว === */
-.header{text-align:center;margin-bottom:30px}
+body{
+  background: #000 url('bg-bottom.jpg') no-repeat center bottom;
+  background-size: 100% auto;
+  background-attachment: fixed;
+  color:#fff;
+  line-height:1.6;
+  padding:0;
+  max-width:100%;
+  margin:0 auto;
+}
+
+/* === ส่วนปกพื้นหลังภาพภูเขา+พระอาทิตย์ขึ้น === */
+.hero-section{
+  background: linear-gradient(to bottom, rgba(26,15,0,0.35), rgba(0,0,0,0.85)), 
+              url('bg-hero.jpg') no-repeat center center;
+  background-size: cover;
+  background-position: center top;
+  padding: 40px 20px 60px;
+  text-align: center;
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
 .logo{width:200px;height:200px;margin-bottom:10px;object-fit:contain}
-h1{color:#FFD100;font-size:36px;margin-bottom:5px}
-.subtitle{color:#ccc;font-size:16px;margin-bottom:5px}
-.desc{color:#aaa;font-size:14px}
+h1{color:#FFD100;font-size:36px;margin-bottom:5px;text-shadow:0 2px 8px rgba(0,0,0,0.6)}
+.byline{color:#eee;font-size:16px;margin-bottom:8px}
+.desc{color:#ffd100cc;font-size:15px;max-width:480px}
 
-/* === วิดีโอทั่วไป === */
-.video-block{margin-bottom:40px;text-align:center}
-.video-block h2{color:#FFD100;font-size:18px;margin-bottom:12px;text-align:left}
-video{width:100%;border-radius:12px;background:#111}
-
-/* === วิดีโอ YouTube === */
-.youtube-section{margin-bottom:40px}
-.youtube-section h2{color:#FFD100;font-size:18px;margin-bottom:12px;text-align:left}
-.youtube-container{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;background:#111;margin-bottom:20px}
-.youtube-container iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
-
-/* === เครื่องเล่น MP3 === */
-.player-section{margin-bottom:40px}
-.player-section h2{color:#FFD100;font-size:18px;margin-bottom:15px;text-align:left}
-.song-list{display:flex;flex-direction:column;gap:10px}
-.song-item{background:#1a1a1a;border-radius:10px;padding:12px 15px;display:flex;align-items:center;gap:12px;border:1px solid #333}
-.song-info{flex:1;min-width:0}
-.song-name{font-size:15px;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.song-btn{background:#FFD100;color:#000;border:none;padding:8px 14px;border-radius:6px;font-weight:bold;cursor:pointer;flex-shrink:0}
-.song-btn.playing{background:#4CAF50;color:#fff}
-.now-playing{text-align:center;margin-top:15px;color:#FFD100;font-size:14px;min-height:24px}
-.audio-player{width:100%;margin-top:15px;border-radius:8px}
-
-/* === ปุ่มลิงก์ === */
-.links{display:flex;flex-direction:column;gap:12px;margin-bottom:40px}
-.link-btn{display:block;text-align:center;padding:14px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:16px}
-.btn-youtube{background:#FF0000;color:#fff}
-.btn-spotify{background:#1DB954;color:#fff}
-
-/* === ท้ายหน้า === */
-.footer{text-align:center;color:#666;font-size:13px;margin-top:40px;padding-top:20px;border-top:1px solid #222}
+/* === ส่วนทั่วไป === */
+.section-title{
+  color:#FFD100;
+  font-size:18px;
+  margin:30px 20px 12px;
+  padding-left:8px;
+  border-left:3px solid #FFD100;
+}
+.video-container, .youtube-container, .audio-container{
+  background:#121212;
+  border-radius:12px;
+  padding:12px;
+  margin:0 20px 20px;
+}
+video, iframe{width:100%;border-radius:8px}
+.youtube-card{margin-bottom:16px}
+.youtube-card:last-child{margin-bottom:0}
+.song-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#1a1a1a;
+  border-radius:8px;
+  padding:14px 16px;
+  margin:0 20px 10px;
+  border-left:3px solid #FFD100;
+}
+.song-num{color:#FFD100;font-weight:bold;font-size:18px;width:30px}
+.song-name{flex:1;margin:0 12px 0 4px}
+.play-btn{
+  background:#FFD100;
+  color:#000;
+  border:none;
+  padding:8px 18px;
+  border-radius:6px;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:14px;
+}
+.play-btn:hover{background:#ffc107}
+.spotify-link{
+  display:block;
+  text-align:center;
+  background:#1DB954;
+  color:#fff;
+  text-decoration:none;
+  padding:12px 20px;
+  border-radius:8px;
+  margin:20px;
+  font-weight:bold
+}
+.spotify-link:hover{background:#1ed760}
+footer{text-align:center;color:#555;font-size:12px;padding:30px 20px}
 </style>
 </head>
 <body>
 
-<!-- === ส่วนหัว === -->
-<div class="header">
-  <img src="sun_topper_gold.png" alt="SUN TOPPER" class="logo">
+<!-- ===== ส่วนปกพื้นหลังใหม่ ===== -->
+<div class="hero-section">
+  <img src="logo.png" class="logo" alt="SUN TOPPER">
   <h1>SUN TOPPER</h1>
-  <p class="subtitle">by thanakit Phakdee</p>
+  <p class="byline">by thanakit Phakdee</p>
   <p class="desc">บทเพลงจริง จากชีวิตจริง 💛 กดเลือกเพลงเพื่อฟัง</p>
 </div>
 
-<!-- === วิดีโอหลัก 1 === -->
-<div class="video-block">
-  <h2>▶ วิดีโอหลัก</h2>
+<!-- ===== วิดีโอหลัก ===== -->
+<div class="section-title">▶ วิดีโอหลัก</div>
+<div class="video-container">
   <video controls>
-    <source src="mainvideo-1.mp4" type="video/mp4">
-    เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอ
+    <source src="mainvideo.mp4" type="video/mp4">
+    เบราว์เซอร์ของคุณไม่รองรับวิดีโอ
   </video>
 </div>
 
-<!-- === วิดีโอเพิ่มเติม === -->
-<div class="video-block">
-  <h2>▶ คลิป 1</h2>
+<!-- ===== คลิป 1 ===== -->
+<div class="section-title">▶ คลิป 1</div>
+<div class="video-container">
   <video controls>
-    <source src="mainvideo2.mp4" type="video/mp4">
-    เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอ
+    <source src="video_1.mp4" type="video/mp4">
+    เบราว์เซอร์ของคุณไม่รองรับวิดีโอ
   </video>
 </div>
 
-<div class="video-block">
-  <h2>▶ คลิป 2</h2>
+<!-- ===== คลิป 2 ===== -->
+<div class="section-title">▶ คลิป 2</div>
+<div class="video-container">
   <video controls>
-    <source src="mainvideo3.mp4" type="video/mp4">
-    เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอ
+    <source src="video_2.mp4" type="video/mp4">
+    เบราว์เซอร์ของคุณไม่รองรับวิดีโอ
   </video>
 </div>
 
-<div class="video-block">
-  <h2>▶ คลิปเพลง</h2>
+<!-- ===== คลิปเพลง ===== -->
+<div class="section-title">▶ คลิปเพลง</div>
+<div class="video-container">
   <video controls>
-    <source src="vedio_2.mp4" type="video/mp4">
-    เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอ
+    <source src="video-song.mp4" type="video/mp4">
+    เบราว์เซอร์ของคุณไม่รองรับวิดีโอ
   </video>
 </div>
 
-<!-- === วิดีโอ YouTube ทั้ง 4 === -->
-<div class="youtube-section">
-  <h2>▶ วิดีโอทางการ (YouTube)</h2>
-  
-  <div class="youtube-container">
-    <iframe src="https://www.youtube.com/embed/9mUNiv4kBMs" allowfullscreen></iframe>
-  </div>
-  
-  <div class="youtube-container">
-    <iframe src="https://www.youtube.com/embed/IjOu3TqwBb8" allowfullscreen></iframe>
-  </div>
-  
-  <div class="youtube-container">
-    <iframe src="https://www.youtube.com/embed/bEotuqRB8f4" allowfullscreen></iframe>
-  </div>
-  
-  <div class="youtube-container">
-    <iframe src="https://www.youtube.com/embed/5SP_DJGzEoY" allowfullscreen></iframe>
-  </div>
+<!-- ===== วิดีโอทางการ YouTube ===== -->
+<div class="section-title">▶ วิดีโอทางการ (YouTube)</div>
+<div class="youtube-container youtube-card">
+  <iframe width="100%" height="225" src="https://www.youtube.com/embed/9mUNiv4kBMs" frameborder="0" allowfullscreen></iframe>
+</div>
+<div class="youtube-container youtube-card">
+  <iframe width="100%" height="225" src="https://www.youtube.com/embed/IjOu3TqwBb8" frameborder="0" allowfullscreen></iframe>
+</div>
+<div class="youtube-container youtube-card">
+  <iframe width="100%" height="225" src="https://www.youtube.com/embed/bEotuqRB8f4" frameborder="0" allowfullscreen></iframe>
+</div>
+<div class="youtube-container youtube-card">
+  <iframe width="100%" height="225" src="https://www.youtube.com/embed/5SP_DJGzEoY" frameborder="0" allowfullscreen></iframe>
 </div>
 
-<!-- === เครื่องเล่น MP3 === -->
-<div class="player-section">
-  <h2>🎵 รายการเพลง</h2>
-  <div class="song-list" id="songList">
-    <!-- รายการเพลง จะแสดงที่นี่ -->
-  </div>
-  <p class="now-playing" id="nowPlaying"></p>
-  <audio controls class="audio-player" id="audioPlayer">
-    เบราว์เซอร์ของคุณไม่รองรับการเล่นเสียง
-  
+<!-- ===== รายการเพลง ===== -->
+<div class="section-title">🎵 รายการเพลง</div>
+
+<div class="song-item">
+  <span class="song-num">1</span>
+  <span class="song-name">ไม่ใช่คนไร้หัวใจ</span>
+  <button class="play-btn" onclick="playSong('song1.mp3')">เล่น</button>
+</div>
+<div class="song-item">
+  <span class="song-num">2</span>
+  <span class="song-name">ฉันคือไรเดอร์</span>
+  <button class="play-btn" onclick="playSong('song2.mp3')">เล่น</button>
+</div>
+<div class="song-item">
+  <span class="song-num">3</span>
+  <span class="song-name">ขอบคุณที่เข้าใจ</span>
+  <button class="play-btn" onclick="playSong('song3.mp3')">เล่น</button>
+</div>
+<div class="song-item">
+  <span class="song-num">4</span>
+  <span class="song-name">คนจนมีฝัน</span>
+  <button class="play-btn" onclick="playSong('song4.mp3')">เล่น</button>
+</div>
+<div class="song-item">
+  <span class="song-num">5</span>
+  <span class="song-name">คนก็เมิน</span>
+  <button class="play-btn" onclick="playSong('song5.mp3')">เล่น</button>
+</div>
+<div class="song-item">
+  <span class="song-num">6</span>
+  <span class="song-name">คนผ่านทาง</span>
+  <button class="play-btn" onclick="playSong('song6.mp3')">เล่น</button>
 </div>
 
-<!-- === ปุ่มลิงก์ === -->
-<div class="links">
-  <a href="https://www.youtube.com/@thanakit-SUN-TOPPER" target="_blank" class="link-btn btn-youtube">▶ ช่อง YouTube</a>
-  <a href="https://open.spotify.com/album/3AIs1n0KFrv2vfiyRm9Lnt?si=LBHSBwsETES5dsp0CjvRyg&utm_source=copy-link" target="_blank" class="link-btn btn-spotify">🎧 ฟังที่ Spotify</a>
-</div>
+<!-- เครื่องเล่นเสียงแอบซ่อน -->
+<audio id="audio-player" controls style="display:none">
+  <source src="" type="audio/mpeg">
 
-<!-- === ท้ายหน้า === -->
-<div class="footer">
-  <p>© 2026 SUN TOPPER — บทเพลงจริง จากชีวิตจริง</p>
-</div>
+
+<!-- ลิงก์ Spotify -->
+<a class="spotify-link" href="https://open.spotify.com/album/3AIs1n0KFrv2vfiyRm9Lnt?si=LBHSBwsETES5dsp0CjvRyg" target="_blank">
+  🎧 ฟังเต็มอัลบั้มบน Spotify
+</a>
+
+<footer>
+  © 2025 SUN TOPPER — บทเพลงจริง จากชีวิตจริง
+</footer>
 
 <script>
-// === รายการเพลง ตรงกับไฟล์ในโฟลเดอร์ ===
-const songs = [
-  { name: "บ่ใช่คนไร้หัวใจ", file: "bermaiderm jaimaiderm.mp3" },
-  { name: "ฉันคือไรเดอร์", file: "i am RiDER.mp3" },
-  { name: "ขอบคุณที่เข้าใจ", file: "kobkunb tee kao jai.mp3" },
-  { name: "คนจนมีฝัน", file: "konjon meefun.mp3" },
-  { name: "คนก็เมิน", file: "kon kong meing.mp3" },
-  { name: "คนผ่านทาง", file: "kon pan tang.mp3" },
-  { name: "คู่ไม่มี", file: "koomaimee.mp3" },
-  { name: "โกรธแต่รักไม่ได้", file: "kotodnateerakmaidi.mp3" },
-  { name: "เปลี่ยววันไม่เปลี่ยว", file: "mod wan mai mod.mp3" },
-  { name: "ไปเจอปลาย", file: "poyjaopai.mp3" },
-  { name: "รู้จักสายตา", file: "roo jak say ta.mp3" },
-  { name: "รู้สึกสายตา", file: "rujak sai ta new.mp3" },
-  { name: "แสนตรงนี้", file: "san tang nee.mp3" },
-  { name: "สายตาแลบไป", file: "saytaloppai.mp3" },
-  { name: "ต่างไกลต่างมาร", file: "tang kai tang man.mp3" },
-  { name: "วันนั้นไม่มีเธอ", file: "vannanmaimeejing.mp3" },
-  { name: "ยอมท้อ", file: "yom thoy.mp3" }
-];
-
-const songListEl = document.getElementById("songList");
-const audioPlayer = document.getElementById("audioPlayer");
-const nowPlaying = document.getElementById("nowPlaying");
-let currentIndex = -1;
-
-// สร้างรายการเพลง
-songs.forEach((song, index) => {
-  const item = document.createElement("div");
-  item.className = "song-item";
-  item.innerHTML = `
-    <span style="color:#FFD100;font-weight:bold;width:24px;text-align:center;">${index + 1}</span>
-    <div class="song-info">
-      <div class="song-name">${song.name}</div>
-    </div>
-    <button class="song-btn" data-index="${index}">เล่น</button>
-  `;
-  songListEl.appendChild(item);
-});
-
-// กดปุ่มเล่น
-document.querySelectorAll(".song-btn").forEach(btn => {
-  btn.addEventListener("click", function() {
-    const idx = parseInt(this.dataset.index);
-    const song = songs[idx];
-    
-    // รีเซ็ตปุ่มเก่า
-    document.querySelectorAll(".song-btn").forEach(b => b.textContent = "เล่น");
-    document.querySelectorAll(".song-btn").forEach(b => b.classList.remove("playing"));
-    
-    if (currentIndex === idx && !audioPlayer.paused) {
-      audioPlayer.pause();
-      this.textContent = "เล่น";
-      this.classList.remove("playing");
-      nowPlaying.textContent = "";
-      currentIndex = -1;
-    } else {
-      currentIndex = idx;
-      audioPlayer.src = encodeURI(song.file);
-      audioPlayer.load();
-      audioPlayer.play().then(() => {
-        this.textContent = "⏸ หยุด";
-        this.classList.add("playing");
-        nowPlaying.textContent = "🎵 กำลังเล่น: " + song.name;
-      }).catch(function(err) {
-        nowPlaying.innerHTML = "❌ ไฟล์ไม่ได้: " + song.file;
-        console.log(err);
-      });
-    }
-  });
-});
+const audioPlayer = document.getElementById('audio-player');
+function playSong(srcFile){
+  audioPlayer.src = srcFile;
+  audioPlayer.style.display = 'block';
+  audioPlayer.play();
+  window.scrollTo({top:audioPlayer.offsetTop - 20, behavior:'smooth'});
+}
 </script>
 
 </body>
 </html>
+
