@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -10,10 +9,8 @@
   <style>
     :root {
       --gold: #ffd100;
-      --gold-soft: #e9bd20;
       --bg: #0b0b0b;
       --panel: #151515;
-      --panel-light: #1e1e1e;
       --text: #f5f5f5;
       --muted: #aaa;
       --border: rgba(255, 209, 0, .22);
@@ -21,7 +18,6 @@
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -35,10 +31,8 @@
       line-height: 1.6;
     }
 
-    a { color: inherit; }
-
     .hero {
-      min-height: 440px;
+      min-height: 420px;
       padding: 48px 20px;
       display: grid;
       place-items: center;
@@ -79,8 +73,7 @@
       gap: 8px;
       flex-wrap: wrap;
       padding: 10px 16px;
-      background: rgba(12,12,12,.92);
-      border-top: 1px solid #ffffff10;
+      background: rgba(12,12,12,.94);
       border-bottom: 1px solid var(--border);
       backdrop-filter: blur(12px);
     }
@@ -124,7 +117,7 @@
       background: var(--gold);
     }
 
-    .video-player, .music-player, .stream-card {
+    .video-player, .music-player {
       padding: 16px;
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -160,8 +153,8 @@
     }
 
     .video-card {
-      min-height: 86px;
-      padding: 14px;
+      min-height: 78px;
+      padding: 13px;
       color: var(--text);
       text-align: left;
       border: 1px solid #ffffff18;
@@ -187,18 +180,11 @@
       outline-offset: 3px;
     }
 
-    .video-card .play-icon {
+    .play-icon {
       display: block;
       margin-bottom: 4px;
       color: var(--gold);
-      font-size: 1.1rem;
-    }
-
-    .video-card .slot-note {
-      display: block;
-      margin-top: 3px;
-      color: var(--muted);
-      font-size: .78rem;
+      font-size: 1.05rem;
     }
 
     .song-list { display: grid; gap: 10px; }
@@ -235,7 +221,6 @@
     .play-btn:hover { background: #ffe05a; }
 
     .music-player { margin-top: 16px; }
-
     .music-player[hidden] { display: none; }
 
     .music-label {
@@ -262,6 +247,7 @@
     .stream-link {
       display: block;
       padding: 16px;
+      color: #fff;
       text-align: center;
       text-decoration: none;
       font-weight: 750;
@@ -276,12 +262,7 @@
 
     .spotify { background: #168b43; }
     .youtube-music { background: #c71919; }
-
-    .hint {
-      margin: 12px 0 0;
-      color: var(--muted);
-      font-size: .9rem;
-    }
+    .tiktok { background: #252525; border: 1px solid #444; }
 
     footer {
       padding: 28px 20px;
@@ -296,11 +277,11 @@
     }
 
     @media (max-width: 520px) {
-      .hero { min-height: 360px; }
+      .hero { min-height: 350px; }
       .logo { width: 120px; height: 120px; }
       main { padding-right: 14px; padding-left: 14px; }
       .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-      .video-card { min-height: 78px; padding: 11px; }
+      .video-card { min-height: 72px; padding: 10px; }
       .stream-grid { grid-template-columns: 1fr; }
       .song-item { gap: 8px; padding: 11px; }
       .play-btn { padding: 8px 12px; }
@@ -319,21 +300,39 @@
   </header>
 
   <nav class="nav" aria-label="เมนูหลัก">
-    <a href="#videos">วิดีโอ</a>
+    <a href="#promo">วิดีโอโปรโมต</a>
+    <a href="#videos">วิดีโอ 30 ช่อง</a>
     <a href="#songs">เพลง MP3</a>
     <a href="#streaming">แพลตฟอร์มเพลง</a>
   </nav>
 
   <main>
+    <section class="section" id="promo">
+      <h2 class="section-heading">วิดีโอโปรโมต</h2>
+      <div class="video-player">
+        <p class="now-playing">วิดีโอโปรโมต SUN TOPPER</p>
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/DrYfyyQHpPE"
+            title="วิดีโอโปรโมต SUN TOPPER"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="videos">
-      <h2 class="section-heading">วิดีโอ</h2>
+      <h2 class="section-heading">วิดีโอ 30 ช่อง</h2>
 
       <div class="video-player">
-        <p class="now-playing" id="nowPlaying">กำลังแสดง: วิดีโอหลัก</p>
+        <p class="now-playing" id="nowPlaying">กำลังแสดง: วิดีโอ 1</p>
         <div class="video-frame" id="videoFrame">
           <iframe
             src="https://www.youtube-nocookie.com/embed/IrV1GCEiTNw"
-            title="วิดีโอ SUN TOPPER"
+            title="วิดีโอ 1"
             loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerpolicy="strict-origin-when-cross-origin"
@@ -342,9 +341,8 @@
         </div>
       </div>
 
-      <h3 class="section-heading" style="margin-top:24px">เลือกวิดีโอจาก 15 ช่อง</h3>
+      <h3 class="section-heading" style="margin-top:24px">เลือกวิดีโอ</h3>
       <div class="video-grid" id="videoGrid"></div>
-      <p class="hint">ช่อง 8–15 ยังไม่มีลิงก์วิดีโอ สามารถเพิ่มรหัส YouTube ในรายการ videos ด้านล่างของโค้ดได้</p>
     </section>
 
     <section class="section" id="songs">
@@ -354,32 +352,38 @@
         <div class="song-item">
           <span class="song-num">01</span>
           <span class="song-name">ไม่ใช่คนไร้หัวใจ</span>
-          <button class="play-btn" type="button" onclick="playSong('bermaiderm jaimai.mp3', 'ไม่ใช่คนไร้หัวใจ')">เล่นเพลง</button>
+          <button class="play-btn" type="button"
+            onclick="playSong('bermaiderm jaimai.mp3', 'ไม่ใช่คนไร้หัวใจ')">เล่นเพลง</button>
         </div>
         <div class="song-item">
           <span class="song-num">02</span>
           <span class="song-name">ฉันคือไรเดอร์</span>
-          <button class="play-btn" type="button" onclick="playSong('i am RiDER.mp3', 'ฉันคือไรเดอร์')">เล่นเพลง</button>
+          <button class="play-btn" type="button"
+            onclick="playSong('i am RiDER.mp3', 'ฉันคือไรเดอร์')">เล่นเพลง</button>
         </div>
         <div class="song-item">
           <span class="song-num">03</span>
           <span class="song-name">ขอบคุณที่เข้าใจ</span>
-          <button class="play-btn" type="button" onclick="playSong('kobkunb tee khao jai.mp3', 'ขอบคุณที่เข้าใจ')">เล่นเพลง</button>
+          <button class="play-btn" type="button"
+            onclick="playSong('kobkunb tee khao jai.mp3', 'ขอบคุณที่เข้าใจ')">เล่นเพลง</button>
         </div>
         <div class="song-item">
           <span class="song-num">04</span>
           <span class="song-name">คนจนมีฝัน</span>
-          <button class="play-btn" type="button" onclick="playSong('song4.mp3', 'คนจนมีฝัน')">เล่นเพลง</button>
+          <button class="play-btn" type="button"
+            onclick="playSong('song4.mp3', 'คนจนมีฝัน')">เล่นเพลง</button>
         </div>
         <div class="song-item">
           <span class="song-num">05</span>
           <span class="song-name">คนก็เมิน</span>
-          <button class="play-btn" type="button" onclick="playSong('song5.mp3', 'คนก็เมิน')">เล่นเพลง</button>
+          <button class="play-btn" type="button"
+            onclick="playSong('song5.mp3', 'คนก็เมิน')">เล่นเพลง</button>
         </div>
         <div class="song-item">
           <span class="song-num">06</span>
           <span class="song-name">คนผ่านทาง</span>
-          <button class="play-btn" type="button" onclick="playSong('song6.mp3', 'คนผ่านทาง')">เล่นเพลง</button>
+          <button class="play-btn" type="button"
+            onclick="playSong('song6.mp3', 'คนผ่านทาง')">เล่นเพลง</button>
         </div>
       </div>
 
@@ -393,7 +397,7 @@
     </section>
 
     <section class="section" id="streaming">
-      <h2 class="section-heading">ฟังบนแพลตฟอร์มอื่น</h2>
+      <h2 class="section-heading">ฟังและติดตามบนแพลตฟอร์มอื่น</h2>
       <div class="stream-grid">
         <a
           class="stream-link spotify"
@@ -409,6 +413,13 @@
           rel="noopener noreferrer">
           ฟังบน YouTube Music
         </a>
+        <a
+          class="stream-link tiktok"
+          href="https://vt.tiktok.com/ZSGfAoL62/"
+          target="_blank"
+          rel="noopener noreferrer">
+          เปิดคลิปบน TikTok
+        </a>
       </div>
     </section>
   </main>
@@ -416,25 +427,37 @@
   <footer>© 2025 SUN TOPPER — บทเพลงจริง จากชีวิตจริง</footer>
 
   <script>
-    // วิดีโอ 7 รายการแรกใช้ลิงก์จากเว็บเดิม
-    // สำหรับช่องว่าง ให้ใส่รหัสวิดีโอ YouTube ใน id เช่น
-    // https://www.youtube.com/watch?v=AbCdEf12345 → id คือ AbCdEf12345
     const videos = [
-      { title: "วิดีโอหลัก", id: "IrV1GCEiTNw" },
-      { title: "คลิป 1", id: "-Ja5g2YoxEQ" },
-      { title: "คลิป 2", id: "EzvKuODgxpQ" },
-      { title: "วิดีโอทางการ 1", id: "9mUNiv4kBMs" },
-      { title: "วิดีโอทางการ 2", id: "IjOu3TqwBb8" },
-      { title: "วิดีโอทางการ 3", id: "bEotuqRB8f4" },
-      { title: "วิดีโอทางการ 4", id: "5SP_DJGzEoY" },
-      { title: "ช่องวิดีโอ 8", id: "" },
-      { title: "ช่องวิดีโอ 9", id: "" },
-      { title: "ช่องวิดีโอ 10", id: "" },
-      { title: "ช่องวิดีโอ 11", id: "" },
-      { title: "ช่องวิดีโอ 12", id: "" },
-      { title: "ช่องวิดีโอ 13", id: "" },
-      { title: "ช่องวิดีโอ 14", id: "" },
-      { title: "ช่องวิดีโอ 15", id: "" }
+      { title: "วิดีโอ 1", id: "IrV1GCEiTNw" },
+      { title: "วิดีโอ 2", id: "-Ja5g2YoxEQ" },
+      { title: "วิดีโอ 3", id: "EzvKuODgxpQ" },
+      { title: "วิดีโอ 4", id: "9mUNiv4kBMs" },
+      { title: "วิดีโอ 5", id: "IjOu3TqwBb8" },
+      { title: "วิดีโอ 6", id: "bEotuqRB8f4" },
+      { title: "วิดีโอ 7", id: "5SP_DJGzEoY" },
+      { title: "วิดีโอ 8", id: "nP96vNMveJ0" },
+      { title: "วิดีโอ 9", id: "3VQOqREVck8" },
+      { title: "วิดีโอ 10", id: "YUT_U_rs-6c" },
+      { title: "วิดีโอ 11", id: "ZMkCUsyUv0Q" },
+      { title: "วิดีโอ 12", id: "-302PwUo1ek" },
+      { title: "วิดีโอ 13", id: "zGhVNU8SbAM" },
+      { title: "วิดีโอ 14", id: "CUQ8AxSKmK8" },
+      { title: "วิดีโอ 15", id: "DyLftRB5qpU" },
+      { title: "วิดีโอ 16", id: "Q2hvLmwcRDI" },
+      { title: "วิดีโอ 17", id: "mLtxAT80zAM" },
+      { title: "วิดีโอ 18", id: "r5cw8Rdp_oY" },
+      { title: "วิดีโอ 19", id: "UI2EiyUGu8o" },
+      { title: "วิดีโอ 20", id: "KoRrVVnLV_w" },
+      { title: "วิดีโอ 21", id: "P4dOGCza4NI" },
+      { title: "วิดีโอ 22", id: "_2e9dm2dwpc" },
+      { title: "วิดีโอ 23", id: "qiAzzkoIeMI" },
+      { title: "วิดีโอ 24", id: "4YvYEJk0Si4" },
+      { title: "วิดีโอ 25", id: "BnnHcB7LzFQ" },
+      { title: "วิดีโอ 26", id: "AF8mXA7ctuI" },
+      { title: "วิดีโอ 27", id: "DrYfyyQHpPE" },
+      { title: "วิดีโอ 28", id: "CHdgxyKKWo8" },
+      { title: "วิดีโอ 29", id: "MeAVrSk1iuk" },
+      { title: "วิดีโอ 30", id: "t6Z0Bicqmuw" }
     ];
 
     const videoGrid = document.getElementById("videoGrid");
@@ -446,32 +469,32 @@
       button.type = "button";
       button.className = "video-card";
       button.innerHTML = `
-        <span class="play-icon">${video.id ? "▶" : "＋"}</span>
+        <span class="play-icon">▶</span>
         <span>${video.title}</span>
-        ${video.id ? "" : '<span class="slot-note">เพิ่มลิงก์วิดีโอ</span>'}
       `;
 
       if (index === 0) button.classList.add("active");
 
       button.addEventListener("click", () => {
-        if (!video.id) {
-          alert("ช่องนี้ยังไม่มีลิงก์วิดีโอ กรุณาเพิ่มรหัส YouTube ในรายการ videos ก่อน");
-          return;
-        }
-
         nowPlaying.textContent = "กำลังแสดง: " + video.title;
 
         const iframe = document.createElement("iframe");
-        iframe.src = "https://www.youtube-nocookie.com/embed/" +
-          encodeURIComponent(video.id) + "?autoplay=1";
+        iframe.src =
+          "https://www.youtube-nocookie.com/embed/" +
+          encodeURIComponent(video.id) +
+          "?autoplay=1";
         iframe.title = video.title;
         iframe.loading = "lazy";
-        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.allow =
+          "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
         iframe.referrerPolicy = "strict-origin-when-cross-origin";
         iframe.allowFullscreen = true;
 
         videoFrame.replaceChildren(iframe);
-        document.querySelectorAll(".video-card").forEach(card => card.classList.remove("active"));
+
+        document.querySelectorAll(".video-card").forEach(card => {
+          card.classList.remove("active");
+        });
         button.classList.add("active");
       });
 
@@ -486,10 +509,15 @@
       audioPlayer.src = srcFile;
       currentSong.textContent = songName;
       musicPlayer.hidden = false;
+
       audioPlayer.play().catch(() => {
-        // หากเบราว์เซอร์ไม่อนุญาตให้เล่นอัตโนมัติ ผู้ใช้กดปุ่มเล่นบนเครื่องเล่นได้
+        // หากเล่นอัตโนมัติไม่ได้ ให้กดปุ่มเล่นบนเครื่องเล่นเสียง
       });
-      musicPlayer.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      musicPlayer.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
     }
   </script>
 </body>
