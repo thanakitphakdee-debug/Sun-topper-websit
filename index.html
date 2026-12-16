@@ -505,8 +505,10 @@
     const musicPlayer = document.getElementById("musicPlayer");
     const currentSong = document.getElementById("currentSong");
 
+    const musicFolder = "music_mp3/";
+
     function playSong(srcFile, songName) {
-      audioPlayer.src = srcFile;
+      audioPlayer.src = musicFolder + encodeURIComponent(srcFile);
       currentSong.textContent = songName;
       musicPlayer.hidden = false;
 
