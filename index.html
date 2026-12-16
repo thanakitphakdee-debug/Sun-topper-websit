@@ -351,176 +351,114 @@
       <div class="song-list">
         <div class="song-item">
           <span class="song-num">01</span>
-          <span class="song-name">ไม่ใช่คนไร้หัวใจ</span>
-          <button class="play-btn" type="button"
-            onclick="playSong('bermaiderm jaimai.mp3', 'ไม่ใช่คนไร้หัวใจ')">เล่นเพลง</button>
+          <span class="song-name">อยากให้เธอรู้</span>
+          <button class="play-btn" type="button" onclick="playSong('อยากให้เธอรู้.mp3', 'อยากให้เธอรู้')">เล่นเพลง</button>
         </div>
         <div class="song-item">
           <span class="song-num">02</span>
-          <span class="song-name">ฉันคือไรเดอร์</span>
-          <button class="play-btn" type="button"
-            onclick="playSong('i am RiDER.mp3', 'ฉันคือไรเดอร์')">เล่นเพลง</button>
+          <span class="song-name">เหล้าแก้วเดียว</span>
+          <button class="play-btn" type="button" onclick="playSong('เหล้าแก้วเดียว.mp3', 'เหล้าแก้วเดียว')">เล่นเพลง</button>
         </div>
         <div class="song-item">
           <span class="song-num">03</span>
-          <span class="song-name">ขอบคุณที่เข้าใจ</span>
-          <button class="play-btn" type="button"
-            onclick="playSong('kobkunb tee khao jai.mp3', 'ขอบคุณที่เข้าใจ')">เล่นเพลง</button>
+          <span class="song-name">หวังวันเธอจะกลับมา</span>
+          <button class="play-btn" type="button" onclick="playSong('หวังวันเธอจะกลับมา.mp3', 'หวังวันเธอจะกลับมา')">เล่นเพลง</button>
         </div>
         <div class="song-item">
           <span class="song-num">04</span>
-          <span class="song-name">คนจนมีฝัน</span>
-          <button class="play-btn" type="button"
-            onclick="playSong('song4.mp3', 'คนจนมีฝัน')">เล่นเพลง</button>
+          <span class="song-name">หลังคากันแดด</span>
+          <button class="play-btn" type="button" onclick="playSong('หลังคากันแดด.mp3', 'หลังคากันแดด')">เล่นเพลง</button>
         </div>
         <div class="song-item">
           <span class="song-num">05</span>
-          <span class="song-name">คนก็เมิน</span>
-          <button class="play-btn" type="button"
-            onclick="playSong('song5.mp3', 'คนก็เมิน')">เล่นเพลง</button>
+          <span class="song-name">หมออรัน</span>
+          <button class="play-btn" type="button" onclick="playSong('หมออรัน.mp3', 'หมออรัน')">เล่นเพลง</button>
         </div>
         <div class="song-item">
           <span class="song-num">06</span>
-          <span class="song-name">คนผ่านทาง</span>
-          <button class="play-btn" type="button"
-            onclick="playSong('song6.mp3', 'คนผ่านทาง')">เล่นเพลง</button>
+          <span class="song-name">หมดวันไม่หมดไฟ</span>
+          <button class="play-btn" type="button" onclick="playSong('หมดวันไม่หมดไฟ.mp3', 'หมดวันไม่หมดไฟ')">เล่นเพลง</button>
         </div>
-      </div>
-
-      <div class="music-player" id="musicPlayer" hidden>
-        <p class="music-label">กำลังเล่น</p>
-        <p class="current-song" id="currentSong">-</p>
-        <audio id="audioPlayer" controls preload="none">
-          เบราว์เซอร์ของคุณไม่รองรับเครื่องเล่นเสียง
-        </audio>
-      </div>
-    </section>
-
-    <section class="section" id="streaming">
-      <h2 class="section-heading">ฟังและติดตามบนแพลตฟอร์มอื่น</h2>
-      <div class="stream-grid">
-        <a
-          class="stream-link spotify"
-          href="https://open.spotify.com/album/3AIs1n0KFrv2vfiyRm9Lnt?si=LBHSBwsETES5dsp0CjvRyg"
-          target="_blank"
-          rel="noopener noreferrer">
-          ฟังเต็มอัลบั้มบน Spotify
-        </a>
-        <a
-          class="stream-link youtube-music"
-          href="https://music.youtube.com/channel/UC5dQfXhV4sJZbL1P8W9q3Rw"
-          target="_blank"
-          rel="noopener noreferrer">
-          ฟังบน YouTube Music
-        </a>
-        <a
-          class="stream-link tiktok"
-          href="https://vt.tiktok.com/ZSGfAoL62/"
-          target="_blank"
-          rel="noopener noreferrer">
-          เปิดคลิปบน TikTok
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <footer>© 2025 SUN TOPPER — บทเพลงจริง จากชีวิตจริง</footer>
-
-  <script>
-    const videos = [
-      { title: "วิดีโอ 1", id: "IrV1GCEiTNw" },
-      { title: "วิดีโอ 2", id: "-Ja5g2YoxEQ" },
-      { title: "วิดีโอ 3", id: "EzvKuODgxpQ" },
-      { title: "วิดีโอ 4", id: "9mUNiv4kBMs" },
-      { title: "วิดีโอ 5", id: "IjOu3TqwBb8" },
-      { title: "วิดีโอ 6", id: "bEotuqRB8f4" },
-      { title: "วิดีโอ 7", id: "5SP_DJGzEoY" },
-      { title: "วิดีโอ 8", id: "nP96vNMveJ0" },
-      { title: "วิดีโอ 9", id: "3VQOqREVck8" },
-      { title: "วิดีโอ 10", id: "YUT_U_rs-6c" },
-      { title: "วิดีโอ 11", id: "ZMkCUsyUv0Q" },
-      { title: "วิดีโอ 12", id: "-302PwUo1ek" },
-      { title: "วิดีโอ 13", id: "zGhVNU8SbAM" },
-      { title: "วิดีโอ 14", id: "CUQ8AxSKmK8" },
-      { title: "วิดีโอ 15", id: "DyLftRB5qpU" },
-      { title: "วิดีโอ 16", id: "Q2hvLmwcRDI" },
-      { title: "วิดีโอ 17", id: "mLtxAT80zAM" },
-      { title: "วิดีโอ 18", id: "r5cw8Rdp_oY" },
-      { title: "วิดีโอ 19", id: "UI2EiyUGu8o" },
-      { title: "วิดีโอ 20", id: "KoRrVVnLV_w" },
-      { title: "วิดีโอ 21", id: "P4dOGCza4NI" },
-      { title: "วิดีโอ 22", id: "_2e9dm2dwpc" },
-      { title: "วิดีโอ 23", id: "qiAzzkoIeMI" },
-      { title: "วิดีโอ 24", id: "4YvYEJk0Si4" },
-      { title: "วิดีโอ 25", id: "BnnHcB7LzFQ" },
-      { title: "วิดีโอ 26", id: "AF8mXA7ctuI" },
-      { title: "วิดีโอ 27", id: "DrYfyyQHpPE" },
-      { title: "วิดีโอ 28", id: "CHdgxyKKWo8" },
-      { title: "วิดีโอ 29", id: "MeAVrSk1iuk" },
-      { title: "วิดีโอ 30", id: "t6Z0Bicqmuw" }
-    ];
-
-    const videoGrid = document.getElementById("videoGrid");
-    const videoFrame = document.getElementById("videoFrame");
-    const nowPlaying = document.getElementById("nowPlaying");
-
-    videos.forEach((video, index) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "video-card";
-      button.innerHTML = `
-        <span class="play-icon">▶</span>
-        <span>${video.title}</span>
-      `;
-
-      if (index === 0) button.classList.add("active");
-
-      button.addEventListener("click", () => {
-        nowPlaying.textContent = "กำลังแสดง: " + video.title;
-
-        const iframe = document.createElement("iframe");
-        iframe.src =
-          "https://www.youtube-nocookie.com/embed/" +
-          encodeURIComponent(video.id) +
-          "?autoplay=1";
-        iframe.title = video.title;
-        iframe.loading = "lazy";
-        iframe.allow =
-          "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-        iframe.referrerPolicy = "strict-origin-when-cross-origin";
-        iframe.allowFullscreen = true;
-
-        videoFrame.replaceChildren(iframe);
-
-        document.querySelectorAll(".video-card").forEach(card => {
-          card.classList.remove("active");
-        });
-        button.classList.add("active");
-      });
-
-      videoGrid.appendChild(button);
-    });
-
-    const audioPlayer = document.getElementById("audioPlayer");
-    const musicPlayer = document.getElementById("musicPlayer");
-    const currentSong = document.getElementById("currentSong");
-
-    const musicFolder = "music_mp3/";
-
-    function playSong(srcFile, songName) {
-      audioPlayer.src = musicFolder + encodeURIComponent(srcFile);
-      currentSong.textContent = songName;
-      musicPlayer.hidden = false;
-
-      audioPlayer.play().catch(() => {
-        // หากเล่นอัตโนมัติไม่ได้ ให้กดปุ่มเล่นบนเครื่องเล่นเสียง
-      });
-
-      musicPlayer.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-      });
-    }
-  </script>
-</body>
-</html>
+        <div class="song-item">
+          <span class="song-num">07</span>
+          <span class="song-name">หน้าที่กับความรัก</span>
+          <button class="play-btn" type="button" onclick="playSong('หน้าที่กับความรัก.mp3', 'หน้าที่กับความรัก')">เล่นเพลง</button>
+        </div>
+        <div class="song-item">
+          <span class="song-num">08</span>
+          <span class="song-name">เสียงพูดผู้หญิง</span>
+          <button class="play-btn" type="button" onclick="playSong('เสียงพูดผู้หญิง.mp3', 'เสียงพูดผู้หญิง')">เล่นเพลง</button>
+        </div>
+        <div class="song-item">
+          <span class="song-num">09</span>
+          <span class="song-name">สายตาที่หลบไปคือคำว่าไม่รัก</span>
+          <button class="play-btn" type="button" onclick="playSong('สายตาที่หลบไปคือคำว่าไม่รัก.mp3', 'สายตาที่หลบไปคือคำว่าไม่รัก')">เล่นเพลง</button>
+        </div>
+        <div class="song-item">
+          <span class="song-num">10</span>
+          <span class="song-name">วันนั้นไม่มีจริง</span>
+          <button class="play-btn" type="button" onclick="playSong('วันนั้นไม่มีจริง.mp3', 'วันนั้นไม่มีจริง')">เล่นเพลง</button>
+        </div>
+        <div class="song-item">
+          <span class="song-num">11</span>
+          <span class="song-name">รู้หน้าไม่รู้ใจ</span>
+          <button class="play-btn" type="button" onclick="playSong('รู้หน้าไม่รู้ใจ.mp3', 'รู้หน้าไม่รู้ใจ')">เล่นเพลง</button>
+        </div>
+        <div class="song-item">
+          <span class="song-num">12</span>
+          <span class="song-name">รู้จากสายตา</span>
+          <button class="play-btn" type="button" onclick="playSong('รู้จากสายตา.mp3', 'รู้จากสายตา')">เล่นเพลง</button>
+        </div>
+        <div class="song-item">
+          <span class="song-num">13</span>
+          <span class="song-name">ยอมตายไม่ยอมคุกเข่า</span>
+          <button class="play-btn" type="button" onclick="playSong('ยอมตายไม่ยอมคุกเข่า.mp3', 'ยอมตายไม่ยอมคุกเข่า')">เล่นเพลง</button>
+        </div>
+        <div class="song-item">
+          <span class="song-num">14</span>
+          <span class="song-name">ยอมถอยเพื่อมึง</span>
+          <button class="play-btn" type="button" onclick="playSong('ยอมถอยเพื่อมึง.mp3', 'ยอมถอยเพื่อมึง')">เล่นเพลง</button>
+        </div>
+        <div class="song-item">
+          <span class="song-num">15</span>
+          <span class="song-name">ไม่ได้ต่างกันเลย</span>
+          <button class="play-btn" type="button" onclick="playSong('ไม่ได้ต่างกันเลย.mp3', 'ไม่ได้ต่างกันเลย')">เล่นเพลง</button>
+        </div>
+        <div class="song-item">
+          <span class="song-num">16</span>
+          <span class="song-name">ไม่ใช่คนรอ</span>
+          <button class="play-btn" type="button" onclick="playSong('ไม่ใช่คนรอ.mp3', 'ไม่ใช่คนรอ')">เล่นเพลง</button>
+        </div>
+        <div class="song-item">
+          <span class="song-num">17</span>
+          <span class="song-name">ไม่ขอให้รักถ้าเธอไม่พร้อม</span>
+          <button class="play-btn" type="button" onclick="playSong('ไม่ขอให้รักถ้าเธอไม่พร้อม.mp3', 'ไม่ขอให้รักถ้าเธอไม่พร้อม')">เล่นเพลง</button>
+        </div>
+        <div class="song-item">
+          <span class="song-num">18</span>
+          <span class="song-name">เบอร์เดิมไม่รับ</span>
+          <button class="play-btn" type="button" onclick="playSong('เบอร์เดิมไม่รับ.mp3', 'เบอร์เดิมไม่รับ')">เล่นเพลง</button>
+        </div>
+        <div class="song-item">
+          <span class="song-num">19</span>
+          <span class="song-name">รักพังเพราะกะดึก</span>
+          <button class="play-btn" type="button" onclick="playSong('รักพังเพราะกะดึก.mp3', 'รักพังเพราะกะดึก')">เล่นเพลง</button>
+        </div>
+        <div class="song-item">
+          <span class="song-num">20</span>
+          <span class="song-name">ฉันไม่ใจร้ายเธอก็ไม่ผิด</span>
+          <button class="play-btn" type="button" onclick="playSong('ฉันไม่ใจร้ายเธอก็ไม่ผิด.mp3', 'ฉันไม่ใจร้ายเธอก็ไม่ผิด')">เล่นเพลง</button>
+        </div>
+        <div class="song-item">
+          <span class="song-num">21</span>
+          <span class="song-name">ฉันมันแค่ไรเดอร์</span>
+          <button class="play-btn" type="button" onclick="playSong('ฉันมันแค่ไรเดอร์.mp3', 'ฉันมันแค่ไรเดอร์')">เล่นเพลง</button>
+        </div>
+        <div class="song-item">
+          <span class="song-num">22</span>
+          <span class="song-name">ถ้าเธอไม่ใจ</span>
+          <button class="play-btn" type="button" onclick="playSong('ถ้าเธอไม่ใจ.mp3', 'ถ้าเธอไม่ใจ')">เล่นเพลง</button>
+        </div>
+        <div class="song-item">
+          <span class="song-num">23</span>
+          <span class="song-name">จากใจช่างแอร์</span>
