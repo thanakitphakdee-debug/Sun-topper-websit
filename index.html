@@ -5,258 +5,587 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SUN TOPPER</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
-    body { background: #1a1a3e; color: #fff; line-height: 1.6; padding: 20px; max-width: 800px; margin: 0 auto; }
-    img { max-width: 100%; height: auto; }
-    h1, h2 { color: #ffd700; text-align: center; margin: 30px 0 20px; }
-    .divider { height: 3px; background: linear-gradient(90deg, transparent, #ffd700, transparent); margin: 30px 0; }
-    .video-card { background: #2a2a5e; border-radius: 12px; overflow: hidden; margin-bottom: 20px; border: 1px solid #ffd70033; }
-    .video-thumbnail { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
-    .video-info { padding: 15px; }
-    .video-title { font-size: 16px; font-weight: bold; margin-bottom: 10px; color: #ffd700; }
-    .btn { display: block; text-align: center; padding: 14px; border-radius: 8px; font-weight: bold; text-decoration: none; margin: 10px 0; transition: 0.3s; }
-    .btn-blue { background: #2563eb; color: #fff; }
-    .btn-blue:hover { background: #1d4ed8; }
-    .btn-red { background: #dc2626; color: #fff; }
-    .btn-red:hover { background: #b91c1c; }
-    .spotify-embed { border-radius: 12px; overflow: hidden; margin: 20px 0; }
-    .song-item { background: rgba(255,255,255,0.05); padding: 12px; border-radius: 8px; margin-bottom: 8px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; border-left: 3px solid #ffd700; }
-    .song-item:hover { background: rgba(255,255,255,0.1); }
-    .song-name { font-size: 14px; }
-    .song-status { font-size: 12px; color: #aaa; }
-    .playing { background: rgba(255, 215, 0, 0.15); border-left-color: #00ff00; }
-    .controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 20px 0; }
-    .control-btn { padding: 10px 18px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 14px; }
-    .play-all { background: #ffd700; color: #000; }
-    .shuffle { background: #f97316; color: #fff; }
-    .stop-btn { background: #ef4444; color: #fff; }
-    #nowPlaying { text-align: center; color: #ffd700; margin: 10px 0; font-size: 15px; min-height: 24px; }
-    audio { width: 100%; margin: 15px 0; }
-    .header-logo { text-align: center; margin-bottom: 30px; }
-    .header-logo img { max-width: 180px; }
-    .cover-img { width: 100%; border-radius: 12px; margin-bottom: 30px; }
+    :root {
+      --bg: #1a1a3e;
+      --card: #2a2a5e;
+      --gold: #ffd700;
+      --text: #ffffff;
+      --muted: #b8b8d6;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --red: #dc2626;
+      --red-hover: #b91c1c;
+      --orange: #f97316;
+      --stop: #ef4444;
+      --active: #22c55e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #282863 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 820px;
+      margin-inline: auto;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    h1, h2 {
+      color: var(--gold);
+      text-align: center;
+      margin: 28px 0 16px;
+    }
+
+    .divider {
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 20px 0 28px;
+      border-radius: 999px;
+    }
+
+    .header-logo {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .header-logo img {
+      max-width: 180px;
+      margin-inline: auto;
+    }
+
+    .header-logo h1 {
+      font-size: clamp(32px, 6vw, 44px);
+      margin-top: 12px;
+      letter-spacing: 1px;
+    }
+
+    .cover-img {
+      width: 100%;
+      border-radius: 14px;
+      margin-bottom: 32px;
+      border: 1px solid rgba(255, 215, 0, 0.25);
+    }
+
+    .video-card {
+      background: var(--card);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 215, 0, 0.22);
+    }
+
+    .video-thumbnail {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      display: block;
+    }
+
+    .video-info {
+      padding: 14px 16px;
+    }
+
+    .video-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .btn {
+      display: block;
+      text-align: center;
+      padding: 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      margin: 10px 0;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .btn-blue:hover {
+      background: var(--blue-hover);
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .btn-red:hover {
+      background: var(--red-hover);
+    }
+
+    .spotify-embed {
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 20px 0 32px;
+    }
+
+    .player-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 215, 0, 0.22);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    audio {
+      width: 100%;
+      margin: 8px 0 12px;
+    }
+
+    #nowPlaying {
+      text-align: center;
+      color: var(--gold);
+      font-size: 15px;
+      font-weight: 600;
+      min-height: 24px;
+      margin-bottom: 14px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .control-btn {
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+      transition: opacity 0.2s ease;
+    }
+
+    .control-btn:hover {
+      opacity: 0.92;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .play-all {
+      background: var(--gold);
+      color: #111;
+    }
+
+    .shuffle {
+      background: var(--orange);
+      color: #fff;
+    }
+
+    .stop-btn {
+      background: var(--stop);
+      color: #fff;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      background: rgba(0, 0, 0, 0.25);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 14px;
+    }
+
+    .search-input::placeholder {
+      color: var(--muted);
+    }
+
+    .song-list {
+      max-height: 500px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .song-item {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 12px 14px;
+      border-radius: 9px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-left: 3px solid var(--gold);
+      transition: background-color 0.15s ease;
+    }
+
+    .song-item:hover {
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .song-item.playing {
+      background: rgba(255, 215, 0, 0.16);
+      border-left-color: var(--active);
+    }
+
+    .song-name {
+      font-size: 14px;
+    }
+
+    .song-status {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .song-item.playing .song-status {
+      color: #86efac;
+      font-weight: 700;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 12px;
+      font-size: 14px;
+    }
   </style>
 </head>
 <body>
 
   <!-- โลโก้ & ปก -->
-  <div class="header-logo">
+  <header class="header-logo">
     <img src="sun_topper_gold.png" alt="SUN TOPPER">
-    <h1 style="font-size: 42px; margin-top: 10px;">SUN TOPPER</h1>
-  </div>
+    <h1>SUN TOPPER</h1>
+  </header>
   <img src="thumb1.png" alt="SUN TOPPER Cover" class="cover-img">
 
   <!-- คลิปวิดีโอ YouTube -->
-  <h2>🎬 คลิปวิดีโอ</h2>
-  <div class="divider"></div>
+  <section>
+    <h2>🎬 คลิปวิดีโอ</h2>
+    <div class="divider"></div>
 
-  <div class="video-card">
-    <iframe class="video-thumbnail" src="https://www.youtube.com/embed/6Mqb1YVJo-A" frameborder="0" allowfullscreen></iframe>
-    <div class="video-info">
-      <div class="video-title">คอนเสิร์ตส่งท้าย — SUN TOPPER</div>
+    <div class="video-card">
+      <iframe class="video-thumbnail" src="https://www.youtube.com/embed/6Mqb1YVJo-A" title="คอนเสิร์ตส่งท้าย — SUN TOPPER" allowfullscreen></iframe>
+      <div class="video-info">
+        <div class="video-title">คอนเสิร์ตส่งท้าย — SUN TOPPER</div>
+      </div>
     </div>
-  </div>
 
-  <div class="video-card">
-    <iframe class="video-thumbnail" src="https://www.youtube.com/embed/ZMkCUsyUv0Q" frameborder="0" allowfullscreen></iframe>
-    <div class="video-info">
-      <div class="video-title">เส้นทางนี้ — SUN TOPPER</div>
+    <div class="video-card">
+      <iframe class="video-thumbnail" src="https://www.youtube.com/embed/ZMkCUsyUv0Q" title="เส้นทางนี้ — SUN TOPPER" allowfullscreen></iframe>
+      <div class="video-info">
+        <div class="video-title">เส้นทางนี้ — SUN TOPPER</div>
+      </div>
     </div>
-  </div>
 
-  <div class="video-card">
-    <iframe class="video-thumbnail" src="https://www.youtube.com/embed/3VQOqREVck8" frameborder="0" allowfullscreen></iframe>
-    <div class="video-info">
-      <div class="video-title">ทางใครทางมัน — SUN TOPPER</div>
+    <div class="video-card">
+      <iframe class="video-thumbnail" src="https://www.youtube.com/embed/3VQOqREVck8" title="ทางใครทางมัน — SUN TOPPER" allowfullscreen></iframe>
+      <div class="video-info">
+        <div class="video-title">ทางใครทางมัน — SUN TOPPER</div>
+      </div>
     </div>
-  </div>
 
-  <div class="video-card">
-    <iframe class="video-thumbnail" src="https://www.youtube.com/embed/-Ja5g2YoxEQ" frameborder="0" allowfullscreen></iframe>
-    <div class="video-info">
-      <div class="video-title">ลุงเล่าเรื่อง — SUN TOPPER</div>
+    <div class="video-card">
+      <iframe class="video-thumbnail" src="https://www.youtube.com/embed/-Ja5g2YoxEQ" title="ลุงเล่าเรื่อง — SUN TOPPER" allowfullscreen></iframe>
+      <div class="video-info">
+        <div class="video-title">ลุงเล่าเรื่อง — SUN TOPPER</div>
+      </div>
     </div>
-  </div>
+  </section>
 
   <!-- คลิป Facebook -->
-  <h2>📱 ติดตามทาง Facebook</h2>
-  <div class="divider"></div>
+  <section>
+    <h2>📱 ติดตามทาง Facebook</h2>
+    <div class="divider"></div>
 
-  <a href="https://www.facebook.com/share/r/1NJZ8sVnR1/" target="_blank" class="btn btn-blue">คลิป Facebook 1</a>
-  <a href="https://www.facebook.com/share/r/1Dv83eBzGW/" target="_blank" class="btn btn-blue">คลิป Facebook 2</a>
-  <a href="https://www.facebook.com/share/v/1Fw3Limiqx/" target="_blank" class="btn btn-blue">คลิป Facebook 3</a>
-  <a href="https://www.facebook.com/share/r/1BywbwxrS7/" target="_blank" class="btn btn-blue">คลิป Facebook 4</a>
-  <a href="https://www.facebook.com/share/r/1Fh4tpbkKz/" target="_blank" class="btn btn-blue">คลิป Facebook 5</a>
-  <a href="https://www.facebook.com/share/r/1E97Eg6uhP/" target="_blank" class="btn btn-blue">คลิป Facebook 6</a>
+    <a href="https://www.facebook.com/share/r/1NJZ8sVnR1/" target="_blank" rel="noopener noreferrer" class="btn btn-blue">คลิป Facebook 1</a>
+    <a href="https://www.facebook.com/share/r/1Dv83eBzGW/" target="_blank" rel="noopener noreferrer" class="btn btn-blue">คลิป Facebook 2</a>
+    <a href="https://www.facebook.com/share/v/1Fw3Limiqx/" target="_blank" rel="noopener noreferrer" class="btn btn-blue">คลิป Facebook 3</a>
+    <a href="https://www.facebook.com/share/r/1BywbwxrS7/" target="_blank" rel="noopener noreferrer" class="btn btn-blue">คลิป Facebook 4</a>
+    <a href="https://www.facebook.com/share/r/1Fh4tpbkKz/" target="_blank" rel="noopener noreferrer" class="btn btn-blue">คลิป Facebook 5</a>
+    <a href="https://www.facebook.com/share/r/1E97Eg6uhP/" target="_blank" rel="noopener noreferrer" class="btn btn-blue">คลิป Facebook 6</a>
+  </section>
 
   <!-- ช่อง YouTube -->
-  <h2>📺 ช่อง YouTube</h2>
-  <div class="divider"></div>
-  <a href="https://youtube.com/@sun_topper?si=Q4ExFYKnbZYhY1UU" target="_blank" class="btn btn-red">▶ เข้าสู่ช่อง SUN TOPPER</a>
+  <section>
+    <h2>📺 ช่อง YouTube</h2>
+    <div class="divider"></div>
+    <a href="https://youtube.com/@sun_topper?si=Q4ExFYKnbZYhY1UU" target="_blank" rel="noopener noreferrer" class="btn btn-red">▶ เข้าสู่ช่อง SUN TOPPER</a>
+  </section>
 
   <!-- Spotify -->
-  <h2>🎧 ฟังบน Spotify</h2>
-  <div class="divider"></div>
-  <div class="spotify-embed">
-    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/451Pnn0h0JGX8tx8IbJiZK?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-  </div>
+  <section>
+    <h2>🎧 ฟังบน Spotify</h2>
+    <div class="divider"></div>
+    <div class="spotify-embed">
+      <iframe
+        style="border-radius:12px"
+        src="https://open.spotify.com/embed/playlist/451Pnn0h0JGX8tx8IbJiZK?utm_source=generator"
+        width="100%"
+        height="352"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+    </div>
+  </section>
 
   <!-- อัลบั้มเพลง MP3 -->
-  <h2>🎵 อัลบั้มเพลง</h2>
-  <div class="divider"></div>
+  <section>
+    <h2>🎵 อัลบั้มเพลง</h2>
+    <div class="divider"></div>
 
-  <audio id="player" controls>
-    Your browser does not support the audio element.
-  
+    <div class="player-box">
+      <audio id="player" controls preload="metadata">
+        Your browser does not support the audio element.
+      </audio>
 
-  <div id="nowPlaying">พร้อมเล่นเพลง</div>
+      <div id="nowPlaying">พร้อมเล่นเพลง</div>
 
-  <div class="controls">
-    <button class="control-btn play-all" onclick="playAllSongs()">▶ เล่นทั้งหมด</button>
-    <button class="control-btn shuffle" onclick="shuffleAndPlay()">🔀 สุ่มเล่น</button>
-    <button class="control-btn stop-btn" onclick="stopMusic()">⏹ หยุด</button>
-  </div>
+      <div class="controls">
+        <button type="button" class="control-btn nav-btn" onclick="playPrev()">⏮ ก่อนหน้า</button>
+        <button type="button" class="control-btn play-all" onclick="playAllSongs()">▶ เล่นทั้งหมด</button>
+        <button type="button" class="control-btn shuffle" onclick="shuffleAndPlay()">🔀 สุ่มเล่น</button>
+        <button type="button" class="control-btn nav-btn" onclick="playNext()">⏭ ถัดไป</button>
+        <button type="button" class="control-btn stop-btn" onclick="stopMusic()">⏹ หยุด</button>
+      </div>
 
-  <div id="songList" style="margin-top: 20px; max-height: 500px; overflow-y: auto;"></div>
+      <input
+        type="search"
+        id="songSearch"
+        class="search-input"
+        placeholder="ค้นหาชื่อเพลง..."
+        aria-label="ค้นหาชื่อเพลง"
+      >
+
+      <div id="songList" class="song-list"></div>
+    </div>
+  </section>
 
   <script>
     const songs = [
-  { file: "bor-dai-rueang-nai-sai-ta-phai.mp3", name: "บ่ด้ายเรื่องในสายตาผาย" },
-  { file: "bot-rian-khong-ai.mp3", name: "บทเรียนของอ้าย" },
-  { file: "chan-mai-jai-rai-thoe-ko-mai-phit.mp3", name: "ฉันไม่ใจร้ายเธอก็ไม่ผิด" },
-  { file: "chan-man-khae-rider.mp3", name: "ฉันแค่ขี่รถ" },
-  { file: "chao-na-kab-ngu-hao.mp3", name: "ชาวนากับงูเห่า" },
-  { file: "chiwit-khon-ngan-chonburi.mp3", name: "ชีวิตคนงานชลบุรี" },
-  { file: "hai-a-phai-tae-bor-hai-pai-to.mp3", name: "ให้อภัยแต่บ่ให้ไปต่อ" },
-  { file: "hak-jao-loei-mai-yuet.mp3", name: "ฮักเจ้าเลยม่ายยึด" },
-  { file: "jai-di-tae-chiwit-bor-di.mp3", name: "ใจดีแต่ชีวิตบ่ดี" },
-  { file: "jai-thi-yang-ro.mp3", name: "ใจที่ยังรอ" },
-  { file: "jep-ka-sang-hak-thang-nee.mp3", name: "เจ็บกำสั่งฮักทางนี้" },
-  { file: "jep-laew-jam.mp3", name: "เจ็บแล้วจำ" },
-  { file: "jon-wan-sut-thai.mp3", name: "จนวันสุดท้าย" },
-  { file: "kaew-khong-ku.mp3", name: "แก้วของกู" },
-  { file: "khi-kha-muean-kan.mp3", name: "ขี้ข่าเหมือนกัน" },
-  { file: "khon-khong-mueng.mp3", name: "คนของเมือง" },
-  { file: "khon-phan-thang.mp3", name: "คนผ่านทาง" },
-  { file: "ku-ko-mai-mi.mp3", name: "กูก็ม่ายมี" },
-  { file: "ku-rak-mae-mai.mp3", name: "กูรักแม่ม่าย" },
-  { file: "lakhon-chiwit.mp3", name: "ละครชีวิต" },
-  { file: "lang-kha-kan-daed.mp3", name: "ลังกาแดด" },
-  { file: "lao-kaew-diao.mp3", name: "เหล้าขวดเดียว" },
-  { file: "lom-hai-jai-sut-thai-kon-tai.mp3", name: "ลมหายใจสุดท้ายคนตาย" },
-  { file: "luem-jao-bor-long.mp3", name: "ลืมเจ้าบ่ลง" },
-  { file: "luk-khuen-ma-mai.mp3", name: "ลุกขึ้นแม่ม่าย" },
-  { file: "mai-chai-khon-ro.mp3", name: "ม่ายใช่คนรอ" },
-  { file: "mai-dai-tang-kan-loei.mp3", name: "ม่ายได้ทางกันเลย" },
-  { file: "mai-khor-hai-rak-tha-thoe-mai-phrom.mp3", name: "ม่ายขอให้รักถ้าเธอไม่พร้อม" },
-  { file: "mai-rang-mai-chai-mai-rak.mp3", name: "ม่ายแรงม่ายใช่ม่ายรัก" },
-  { file: "mai-tong-ru-suek-phit.mp3", name: "ม่ายต้องรู้สึกผิด" },
-  { file: "manud-office.mp3", name: "มนุษย์ออฟฟิศ" },
-  { file: "mi-bang-mai-rider.mp3", name: "มีบางไม้ขี่รถ" },
-  { file: "mia-kab-phuean-rak-kan-ton-nai.mp3", name: "เมียกับเพื่อนรักกันตอนใน" },
-  { file: "mue-song-khon-nee.mp3", name: "มือสองคนนี้" },
-  { file: "na-thi-kab-khwam-rak.mp3", name: "หน้าที่กับความรัก" },
-  { file: "phao-jai-hai-mot-mai.mp3", name: "เผาใจให้หมดไม้" },
-  { file: "phit-luk-phit-mia.mp3", name: "ผิดลูกผิดเมีย" },
-  { file: "phua-obt-ngan-chonburi.mp3", name: "ผัวอบต.งานชลบุรี" },
-  { file: "phuean-thae-bor-tong-mi-lai.mp3", name: "เพื่อนแท้บ่ต้องมีหลาย" },
-  { file: "phuean-thae.mp3", name: "เพื่อนแท้" },
-  { file: "ploy-jao-pai.mp3", name: "ปล่อยเจ้าไป" },
-  { file: "ploy-mue-hai-jep.mp3", name: "ปล่อยมือให้เจ็บ" },
-  { file: "pratu-pit-laew-2.mp3", name: "ประตูปิดแล้ว 2" },
-  { file: "pratu-pit-laew.mp3", name: "ประตูปิดแล้ว" },
-  { file: "rab-ku-dai-mai-nisai-ku.mp3", name: "รับกูได้ไหมนิสัยกู" },
-  { file: "ru-jak-sai-ta.mp3", name: "รู้จักสายตา" },
-  { file: "ru-na-mai-ru-jai.mp3", name: "รู้หน้าม่ายรู้ใจ" },
-  { file: "sai-bukkhon.mp3", name: "สายบุคคล" },
-  { file: "sai-ta-thi-lob-pai-khue-kham-wa-mai-rak.mp3", name: "สายตาที่ลบไปคือคำหวานว่าม่ายรัก" },
-  { file: "sam-nalika-khong-chan.mp3", name: "สามนาฬิกาของฉัน" },
-  { file: "sao-sip-lo.mp3", name: "สาวสิบล้อ" },
-  { file: "sen-khob-fa-derm.mp3", name: "เส้นขอบฟ้าเดิม" },
-  { file: "sen-thang-nee.mp3", name: "เส้นทางนี้" },
-  { file: "siang-phut-phu-ying.mp3", name: "เสียงพูดผู้หญิง" },
-  { file: "su-phuea-jao-tai.mp3", name: "สู้เพื่อเจ้าแต่" },
-  { file: "tang-khon-tang-ao-tua-rot.mp3", name: "ต่างคนต่างเอาตัวรอด" },
-  { file: "tha-thoe-mai-jai.mp3", name: "ถ้าเธอไม่ใจ" },
-  { file: "thang-khrai-thang-man-wa.mp3", name: "ทางใครทางมันว่า" },
-  { file: "ti-song-nai-hong-chao.mp3", name: "ที่ซ่อนในห้องเช่า" },
-  { file: "wan-nan-mai-mi-jing.mp3", name: "วันนั้นม่ายมีจริง" },
-  { file: "wan-thi-mueng-nueai.mp3", name: "วันที่เมืองเหนื่อย" },
-  { file: "wang-wan-thoe-ja-klab-ma.mp3", name: "หวังวันเธอจะกลับมา" },
-  { file: "ya-ham-rak-dai-mai.mp3", name: "อย่าห้ามรักได้ไหม" },
-  { file: "ya-yiat-khon-jon.mp3", name: "อย่ายัดคนจน" },
-  { file: "yak-hai-thoe-ru.mp3", name: "อยากให้เธอรู้" },
-  { file: "yang-tha-bor-khoei-luem.mp3", name: "ยังถ้าบ่เคยลืม" },
-  { file: "yom-tai-mai-yom-khuk-khao.mp3", name: "ยอมตายม่ายยอมคุกเข่า" }
-];
+      { file: "bor-dai-rueang-nai-sai-ta-phai.mp3", name: "บ่ด้ายเรื่องในสายตาผาย" },
+      { file: "bot-rian-khong-ai.mp3", name: "บทเรียนของอ้าย" },
+      { file: "chan-mai-jai-rai-thoe-ko-mai-phit.mp3", name: "ฉันไม่ใจร้ายเธอก็ไม่ผิด" },
+      { file: "chan-man-khae-rider.mp3", name: "ฉันแค่ขี่รถ" },
+      { file: "chao-na-kab-ngu-hao.mp3", name: "ชาวนากับงูเห่า" },
+      { file: "chiwit-khon-ngan-chonburi.mp3", name: "ชีวิตคนงานชลบุรี" },
+      { file: "hai-a-phai-tae-bor-hai-pai-to.mp3", name: "ให้อภัยแต่บ่ให้ไปต่อ" },
+      { file: "hak-jao-loei-mai-yuet.mp3", name: "ฮักเจ้าเลยม่ายยึด" },
+      { file: "jai-di-tae-chiwit-bor-di.mp3", name: "ใจดีแต่ชีวิตบ่ดี" },
+      { file: "jai-thi-yang-ro.mp3", name: "ใจที่ยังรอ" },
+      { file: "jep-ka-sang-hak-thang-nee.mp3", name: "เจ็บกำสั่งฮักทางนี้" },
+      { file: "jep-laew-jam.mp3", name: "เจ็บแล้วจำ" },
+      { file: "jon-wan-sut-thai.mp3", name: "จนวันสุดท้าย" },
+      { file: "kaew-khong-ku.mp3", name: "แก้วของกู" },
+      { file: "khi-kha-muean-kan.mp3", name: "ขี้ข่าเหมือนกัน" },
+      { file: "khon-khong-mueng.mp3", name: "คนของเมือง" },
+      { file: "khon-phan-thang.mp3", name: "คนผ่านทาง" },
+      { file: "ku-ko-mai-mi.mp3", name: "กูก็ม่ายมี" },
+      { file: "ku-rak-mae-mai.mp3", name: "กูรักแม่ม่าย" },
+      { file: "lakhon-chiwit.mp3", name: "ละครชีวิต" },
+      { file: "lang-kha-kan-daed.mp3", name: "ลังกาแดด" },
+      { file: "lao-kaew-diao.mp3", name: "เหล้าขวดเดียว" },
+      { file: "lom-hai-jai-sut-thai-kon-tai.mp3", name: "ลมหายใจสุดท้ายคนตาย" },
+      { file: "luem-jao-bor-long.mp3", name: "ลืมเจ้าบ่ลง" },
+      { file: "luk-khuen-ma-mai.mp3", name: "ลุกขึ้นแม่ม่าย" },
+      { file: "mai-chai-khon-ro.mp3", name: "ม่ายใช่คนรอ" },
+      { file: "mai-dai-tang-kan-loei.mp3", name: "ม่ายได้ทางกันเลย" },
+      { file: "mai-khor-hai-rak-tha-thoe-mai-phrom.mp3", name: "ม่ายขอให้รักถ้าเธอไม่พร้อม" },
+      { file: "mai-rang-mai-chai-mai-rak.mp3", name: "ม่ายแรงม่ายใช่ม่ายรัก" },
+      { file: "mai-tong-ru-suek-phit.mp3", name: "ม่ายต้องรู้สึกผิด" },
+      { file: "manud-office.mp3", name: "มนุษย์ออฟฟิศ" },
+      { file: "mi-bang-mai-rider.mp3", name: "มีบางไม้ขี่รถ" },
+      { file: "mia-kab-phuean-rak-kan-ton-nai.mp3", name: "เมียกับเพื่อนรักกันตอนใน" },
+      { file: "mue-song-khon-nee.mp3", name: "มือสองคนนี้" },
+      { file: "na-thi-kab-khwam-rak.mp3", name: "หน้าที่กับความรัก" },
+      { file: "phao-jai-hai-mot-mai.mp3", name: "เผาใจให้หมดไม้" },
+      { file: "phit-luk-phit-mia.mp3", name: "ผิดลูกผิดเมีย" },
+      { file: "phua-obt-ngan-chonburi.mp3", name: "ผัวอบต.งานชลบุรี" },
+      { file: "phuean-thae-bor-tong-mi-lai.mp3", name: "เพื่อนแท้บ่ต้องมีหลาย" },
+      { file: "phuean-thae.mp3", name: "เพื่อนแท้" },
+      { file: "ploy-jao-pai.mp3", name: "ปล่อยเจ้าไป" },
+      { file: "ploy-mue-hai-jep.mp3", name: "ปล่อยมือให้เจ็บ" },
+      { file: "pratu-pit-laew-2.mp3", name: "ประตูปิดแล้ว 2" },
+      { file: "pratu-pit-laew.mp3", name: "ประตูปิดแล้ว" },
+      { file: "rab-ku-dai-mai-nisai-ku.mp3", name: "รับกูได้ไหมนิสัยกู" },
+      { file: "ru-jak-sai-ta.mp3", name: "รู้จักสายตา" },
+      { file: "ru-na-mai-ru-jai.mp3", name: "รู้หน้าม่ายรู้ใจ" },
+      { file: "sai-bukkhon.mp3", name: "สายบุคคล" },
+      { file: "sai-ta-thi-lob-pai-khue-kham-wa-mai-rak.mp3", name: "สายตาที่ลบไปคือคำหวานว่าม่ายรัก" },
+      { file: "sam-nalika-khong-chan.mp3", name: "สามนาฬิกาของฉัน" },
+      { file: "sao-sip-lo.mp3", name: "สาวสิบล้อ" },
+      { file: "sen-khob-fa-derm.mp3", name: "เส้นขอบฟ้าเดิม" },
+      { file: "sen-thang-nee.mp3", name: "เส้นทางนี้" },
+      { file: "siang-phut-phu-ying.mp3", name: "เสียงพูดผู้หญิง" },
+      { file: "su-phuea-jao-tai.mp3", name: "สู้เพื่อเจ้าแต่" },
+      { file: "tang-khon-tang-ao-tua-rot.mp3", name: "ต่างคนต่างเอาตัวรอด" },
+      { file: "tha-thoe-mai-jai.mp3", name: "ถ้าเธอไม่ใจ" },
+      { file: "thang-khrai-thang-man-wa.mp3", name: "ทางใครทางมันว่า" },
+      { file: "ti-song-nai-hong-chao.mp3", name: "ที่ซ่อนในห้องเช่า" },
+      { file: "wan-nan-mai-mi-jing.mp3", name: "วันนั้นม่ายมีจริง" },
+      { file: "wan-thi-mueng-nueai.mp3", name: "วันที่เมืองเหนื่อย" },
+      { file: "wang-wan-thoe-ja-klab-ma.mp3", name: "หวังวันเธอจะกลับมา" },
+      { file: "ya-ham-rak-dai-mai.mp3", name: "อย่าห้ามรักได้ไหม" },
+      { file: "ya-yiat-khon-jon.mp3", name: "อย่ายัดคนจน" },
+      { file: "yak-hai-thoe-ru.mp3", name: "อยากให้เธอรู้" },
+      { file: "yang-tha-bor-khoei-luem.mp3", name: "ยังถ้าบ่เคยลืม" },
+      { file: "yom-tai-mai-yom-khuk-khao.mp3", name: "ยอมตายม่ายยอมคุกเข่า" }
+    ];
 
+    const player = document.getElementById("player");
+    const songListEl = document.getElementById("songList");
+    const nowPlayingEl = document.getElementById("nowPlaying");
+    const searchInput = document.getElementById("songSearch");
+
+    let currentIndex = -1;
+    let mode = "single"; // "single" | "all" | "shuffle"
+    let playOrder = [];
+    let queuePos = -1;
+
+    function getFilteredSongs() {
+      const q = searchInput.value.trim().toLowerCase();
+      return songs
+        .map((song, index) => ({ ...song, index }))
+        .filter((song) => song.name.toLowerCase().includes(q) || song.file.toLowerCase().includes(q));
+    }
 
     function renderSongList() {
-      songListEl.innerHTML = '';
-      songs.forEach((song, index) => {
-        const item = document.createElement('div');
-        item.className = 'song-item' + (index === currentIndex ? ' playing' : '');
-        item.innerHTML = `
-          <span class="song-name">${index + 1}. ${song.name}</span>
-          <span class="song-status">${index === currentIndex ? '▶ กำลังเล่น' : ''}</span>
-        `;
-        item.onclick = () => playSong(index);
+      const filtered = getFilteredSongs();
+      songListEl.innerHTML = "";
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "ไม่พบเพลงที่ค้นหา";
+        songListEl.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach((song) => {
+        const isCurrent = song.index === currentIndex;
+        const item = document.createElement("div");
+        item.className = "song-item" + (isCurrent ? " playing" : "");
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "song-name";
+        nameSpan.textContent = `${song.index + 1}. ${song.name}`;
+
+        const statusSpan = document.createElement("span");
+        statusSpan.className = "song-status";
+        statusSpan.textContent = isCurrent ? "▶ กำลังเล่น" : "";
+
+        item.append(nameSpan, statusSpan);
+        item.addEventListener("click", () => {
+          mode = "single";
+          playSong(song.index);
+        });
+
         songListEl.appendChild(item);
       });
     }
 
     function playSong(index) {
+      if (index < 0 || index >= songs.length) return;
       currentIndex = index;
-      player.src = songs[index].file;
-      player.play();
-      nowPlayingEl.textContent = '🎵 กำลังเล่น: ' + songs[index].name;
+      player.src = encodeURI(songs[index].file);
+      player.play().catch(() => {});
+      nowPlayingEl.textContent = `🎵 กำลังเล่น: ${songs[index].name}`;
       renderSongList();
-      
-      player.onended = function() {
-        if (isPlayingAll && currentIndex < songs.length - 1) {
-          playSong(currentIndex + 1);
-        } else if (isPlayingAll && currentIndex === songs.length - 1) {
-          stopMusic();
-        }
-      };
     }
 
     function playAllSongs() {
-      isPlayingAll = true;
-      playOrder = [...Array(songs.length).keys()];
-      playSong(0);
+      mode = "all";
+      playOrder = songs.map((_, i) => i);
+      queuePos = 0;
+      playSong(playOrder[queuePos]);
     }
 
     function shuffleAndPlay() {
-      playOrder = [...Array(songs.length).keys()];
+      mode = "shuffle";
+      playOrder = songs.map((_, i) => i);
       for (let i = playOrder.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [playOrder[i], playOrder[j]] = [playOrder[j], playOrder[i]];
       }
-      isPlayingAll = true;
-      
-      let shuffleIndex = 0;
-      function playNextShuffled() {
-        if (shuffleIndex < playOrder.length) {
-          playSong(playOrder[shuffleIndex]);
-          shuffleIndex++;
-          player.onended = playNextShuffled;
-        } else {
-          stopMusic();
-        }
+      queuePos = 0;
+      playSong(playOrder[queuePos]);
+    }
+
+    function playNext() {
+      if (mode === "shuffle" && playOrder.length > 0) {
+        queuePos = (queuePos + 1) % playOrder.length;
+        playSong(playOrder[queuePos]);
+        return;
       }
-      playNextShuffled();
+      const nextIndex = currentIndex < 0 ? 0 : (currentIndex + 1) % songs.length;
+      playSong(nextIndex);
+    }
+
+    function playPrev() {
+      if (mode === "shuffle" && playOrder.length > 0) {
+        queuePos = (queuePos - 1 + playOrder.length) % playOrder.length;
+        playSong(playOrder[queuePos]);
+        return;
+      }
+      const prevIndex = currentIndex <= 0 ? songs.length - 1 : currentIndex - 1;
+      playSong(prevIndex);
     }
 
     function stopMusic() {
       player.pause();
-      player.src = '';
+      player.removeAttribute("src");
+      player.load();
       currentIndex = -1;
-      isPlayingAll = false;
-      nowPlayingEl.textContent = 'พร้อมเล่นเพลง';
+      mode = "single";
+      playOrder = [];
+      queuePos = -1;
+      nowPlayingEl.textContent = "พร้อมเล่นเพลง";
       renderSongList();
     }
 
+    player.addEventListener("ended", () => {
+      if (mode === "all") {
+        if (currentIndex < songs.length - 1) {
+          playSong(currentIndex + 1);
+        } else {
+          stopMusic();
+        }
+      } else if (mode === "shuffle") {
+        if (queuePos < playOrder.length - 1) {
+          queuePos += 1;
+          playSong(playOrder[queuePos]);
+        } else {
+          stopMusic();
+        }
+      } else {
+        stopMusic();
+      }
+    });
+
+    searchInput.addEventListener("input", renderSongList);
     renderSongList();
   </script>
 
